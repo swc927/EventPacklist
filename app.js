@@ -338,3 +338,15 @@ function init(){
 }
 
 document.addEventListener("DOMContentLoaded", init);
+
+document.addEventListener('keydown', event => {
+  const search = document.getElementById('search');
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    search.focus();
+    search.select();
+  } else if (event.target === search && event.key === 'Escape') {
+    search.value = '';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+});
